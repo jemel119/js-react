@@ -1,25 +1,28 @@
-import logo from './logo.svg';
+import React, { Component } from 'react';
 import './App.css';
+import HelloWorld from './HelloWorld';
+import Counter from './Counter';
+import FilteredList from './FilteredList';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+const produce = [
+    { name: 'Apple', type: 'Fruit' },
+    { name: 'Banana', type: 'Fruit' },
+    { name: 'Carrot', type: 'Vegetable' },
+    { name: 'Broccoli', type: 'Vegetable' },
+    { name: 'Orange', type: 'Fruit' },
+    { name: 'Spinach', type: 'Vegetable' }
+];
+
+class App extends Component {
+    render() {
+        return (
+            <main className="App">
+                <HelloWorld />
+                <Counter />
+                <FilteredList items={produce} />
+            </main>
+        );
+    }
 }
 
 export default App;
